@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 4: Космический фон</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-glow blob-1"></div>
+<div class="bg-glow blob-2"></div>
+
+<div class="presentation-container">
+    
+    <div class="slide active flex-center" id="slide-1">
+        <div class="badge blue">Урок 4</div>
+        <h1 class="title-gradient">Открытый космос</h1>
+        <p class="subtitle">Рисуем звездный фон, планеты и метеориты для нашего Нян-кэта! 🌌</p>
+        
+        <div class="mt-10">
+            <img src="img/space_final.png" class="zoomable" alt="Итоговый фон" style="width: 500px; image-rendering: pixelated; border-radius: 12px; box-shadow: var(--shadow-soft); border: 4px solid #fff;">
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-2">
+        <div class="badge blue">План урока</div>
+        <h2>Что мы будем сегодня делать?</h2>
+        
+        <div class="grid-cards mt-20" style="grid-template-columns: repeat(3, 1fr); width: 100%;">
+            <div class="info-card eq-card">
+                <div class="card-icon">🧠</div>
+                <h3>Чат-Баттл</h3>
+                <p>Вспомним горячие клавиши, цвета и инструменты.</p>
+            </div>
+            <div class="info-card eq-card">
+                <div class="card-icon">📚</div>
+                <h3>Магия Слоев</h3>
+                <p>Узнаем, как рисовать фон так, чтобы не закрасить самого котика.</p>
+            </div>
+            <div class="info-card eq-card">
+                <div class="card-icon">🪐</div>
+                <h3>Космос</h3>
+                <p>Увеличим холст и нарисуем звезды, кратеры и планеты.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-3">
+        <div class="badge orange">Чат-Баттл</div>
+        <h2>Мозговой штурм! ⚡</h2>
+        <p class="theory-text">Пишите цифру вопроса и ответ в чат. Проверим, кто помнит всё!</p>
+        
+        <div class="info-card mt-10 text-left w-100" style="padding: 20px 40px; border-left: 8px solid var(--accent-yellow); background: #fff;">
+            <ol class="custom-list" style="font-size: 1.2rem; font-weight: bold; color: var(--text-main); margin: 0; line-height: 1.4;">
+                <li style="margin-bottom: 12px;">Что делает сочетание клавиш <b>Ctrl + Z</b>?<br>
+                    <span class="answer-reveal" style="display: none; color: #8B5CF6; font-size: 1.1rem; padding-top: 5px;">👉 Отменяет шаг назад</span>
+                </li>
+                <li style="margin-bottom: 12px;">Какую кнопку нужно ЗАЖАТЬ, чтобы нарисовать идеально ровный круг?<br>
+                    <span class="answer-reveal" style="display: none; color: #EC4899; font-size: 1.1rem; padding-top: 5px;">👉 Клавиша SHIFT</span>
+                </li>
+                <li style="margin-bottom: 12px;">Какой инструмент помогает изменить размер нашего холста?<br>
+                    <span class="answer-reveal" style="display: none; color: #3B82F6; font-size: 1.1rem; padding-top: 5px;">👉 Resize (Изменение размера) 📐</span>
+                </li>
+                <li style="margin-bottom: 12px;">Какую эмоцию мы передаем <b>КРАСНЫМ</b> цветом?<br>
+                    <span class="answer-reveal" style="display: none; color: #EF4444; font-size: 1.1rem; padding-top: 5px;">👉 Злость / Гнев 😡</span>
+                </li>
+                <li style="margin-bottom: 12px;">А какую эмоцию мы рисуем <b>СИНИМ</b> цветом?<br>
+                    <span class="answer-reveal" style="display: none; color: #1D4ED8; font-size: 1.1rem; padding-top: 5px;">👉 Грусть / Спокойствие 🥶</span>
+                </li>
+                <li style="margin-bottom: 5px;">Какой инструмент закрашивает всю деталь в один клик?<br>
+                    <span class="answer-reveal" style="display: none; color: #10B981; font-size: 1.1rem; padding-top: 5px;">👉 Заливка 🪣</span>
+                </li>
+            </ol>
+        </div>
+        
+        <button class="btn-outline mt-10" onclick="document.querySelectorAll('.answer-reveal').forEach(el => el.style.display='inline-block'); this.style.display='none';">Показать правильные ответы 👀</button>
+    </div>
+
+    <div class="slide flex-center" id="slide-4">
+        <div class="badge purple">Важная теория</div>
+        <h2>Зачем нам нужны Слои? 📚</h2>
+        <p class="theory-text">Слои (Layers) — это самая главная магия в компьютерной графике.</p>
+        
+        <div class="info-card mt-10 w-100" style="padding: 30px; border-left: 8px solid var(--accent-purple); background: #fff; text-align: left;">
+            <p style="font-size: 1.4rem; font-weight: bold; margin-top: 0; color: var(--accent-purple);">Представьте стопку прозрачных пленок!</p>
+            <ul class="custom-list" style="font-size: 1.25rem; line-height: 1.6; margin: 0;">
+                <li>Слои нужны нам для того, чтобы <b>спокойно рисовать новые объекты</b> (например, космос или планеты), совершенно не боясь испортить старые.</li>
+                <li>Если фон и кот будут на одном слое — мы случайно закрасим коту уши или сотрем хвост.</li>
+                <li>Но если мы добавим новый слой-пленку и подложим его ПОД кота — мы сможем свободно рисовать космос, а кот останется целым и невредимым на переднем плане!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-5">
+        <div class="badge pink">Шаг 1</div>
+        <h2>Возвращаем героя 📥</h2>
+        <p class="theory-text">Загружаем сохраненный на прошлом уроке файл обратно в Piskel.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-pink); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ol class="custom-list" style="font-size: 1.15rem; line-height: 1.6; margin: 0;">
+                    <li>Нажмите на иконку <b>Папки</b> в самом низу меню справа.</li>
+                    <li>Найдите раздел <b>LOAD .PISKEL FILE</b>.</li>
+                    <li>Нажмите <b style="color: #D97706; background: #FEF08A; padding: 2px 5px; border-radius: 4px;">желтую кнопку</b> <b>Browse .piskel files</b>.</li>
+                    <li>Выберите свой файл с прошлого урока в папке "Загрузки", и наш кот снова появится на экране!</li>
+                </ol>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step1_import.png" class="zoomable" alt="Скриншот Шаг 1: Import" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-6">
+        <div class="badge pink">Шаг 2</div>
+        <h2>Расширяем вселенную 📐</h2>
+        <p class="theory-text">Увеличиваем холст (бумагу), но так, чтобы сам кот НЕ растянулся!</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-pink); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ol class="custom-list" style="font-size: 1.15rem; line-height: 1.6; margin: 0;">
+                    <li>Откройте инструмент <b>Resize</b> справа.</li>
+                    <li style="color: #991B1B; font-weight: bold; background: #FEF2F2; padding: 5px; border-radius: 5px;">Снимите галочку «Resize canvas content»! (Иначе кот станет гигантским).</li>
+                    <li>Установите новые размеры (например, 100x64).</li>
+                    <li>В поле <b>Anchor (Якорь)</b> выберите центральный квадратик, чтобы кот остался по центру.</li>
+                    <li>Нажмите Resize.</li>
+                </ol>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step2_resize_space.png" class="zoomable" alt="Скриншот Шаг 2: Resize" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-7">
+        <div class="badge pink">Шаг 3</div>
+        <h2>Добавляем слой для фона ➕</h2>
+        <p class="theory-text">Подкладываем чистый слой ПОД нашего кота.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-pink); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ol class="custom-list" style="font-size: 1.2rem; line-height: 1.6; margin: 0;">
+                    <li>Найдите панель <b>Layers (Слои)</b> справа.</li>
+                    <li>Нажмите плюсик <b>(+) Create a layer</b>.</li>
+                    <li>Зажмите новый слой мышкой и перетащите его <b>ВНИЗ</b>, под слой с котом.</li>
+                    <li style="font-weight: bold; color: var(--accent-blue);">Убедитесь, что выделен (подсвечен желтым) именно нижний слой!</li>
+                </ol>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step3_layer.png" class="zoomable" alt="Скриншот Шаг 3: Слои" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-8">
+        <div class="badge pink">Шаг 4</div>
+        <h2>Глубокий космос 🌌</h2>
+        <p class="theory-text">Прячем кота, чтобы он не отвлекал, и заливаем фон разными цветами.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-pink); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ul class="custom-list" style="font-size: 1.15rem; line-height: 1.6; margin: 0;">
+                    <li>Чтобы кот нам не мешал, нажмите на значок <b>α (альфа)</b> на слое с котом.</li>
+                    <li>В появившемся окошке введите цифру <b>0</b>. Кот станет прозрачным!</li>
+                    <li>Убедитесь, что вы вернулись на <b>НИЖНИЙ слой</b>.</li>
+                    <li>Возьмите <b>Заливку 🪣</b> и раскрасьте фон, используя <b>несколько</b> космических цветов (синий, фиолетовый, черный).</li>
+                </ul>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step4_dark_eye.png" class="zoomable" alt="Скриншот Шаг 4: Фон и альфа" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; image-rendering: pixelated;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-9">
+        <div class="badge pink">Шаг 5</div>
+        <h2>Звездная пыль ✨</h2>
+        <p class="theory-text">Для звезд мы создадим отдельную прозрачную пленку!</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-pink); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ul class="custom-list" style="font-size: 1.15rem; line-height: 1.6; margin: 0;">
+                    <li style="color: var(--accent-blue); font-weight: bold;">Нажмите (+) и создайте НОВЫЙ слой специально для звезд (между фоном и котом).</li>
+                    <li>Возьмите <b>Карандаш ✏️</b> размером 1 пиксель.</li>
+                    <li>Выберите белый или светло-желтый цвет.</li>
+                    <li>Расставьте точки по всему фону. Не ставьте их слишком близко!</li>
+                </ul>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step5_stars.png" class="zoomable" alt="Скриншот Шаг 5: Звезды" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; image-rendering: pixelated;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-10">
+        <div class="badge blue">Шаг 6</div>
+        <h2>Рисуем Планеты 🪐</h2>
+        <p class="theory-text">Планеты — это крупные объекты, и им тоже нужен свой слой.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-blue); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ul class="custom-list" style="font-size: 1.15rem; line-height: 1.5; margin: 0;">
+                    <li style="color: var(--accent-blue); font-weight: bold;">Снова нажмите (+) и создайте НОВЫЙ слой для планет (над звездами).</li>
+                    <li>Возьмите инструмент <b>Круг ⚪</b>.</li>
+                    <li>Зажмите <b>SHIFT</b> на клавиатуре, чтобы планета была идеально ровной.</li>
+                    <li>Нарисуйте контур и закрасьте её <b>Заливкой</b> изнутри.</li>
+                </ul>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step6_planet.png" class="zoomable" alt="Скриншот Шаг 6: Планеты" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; image-rendering: pixelated;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-11">
+        <div class="badge blue">Шаг 7</div>
+        <h2>Детали и возвращение героя ☄️</h2>
+        <p class="theory-text">Дорисовываем космос и возвращаем кота на место.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid var(--accent-blue); background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ul class="custom-list" style="font-size: 1.15rem; line-height: 1.5; margin: 0;">
+                    <li>Оставаясь на слое с планетами, <b>Карандашом</b> нарисуй темные кратеры.</li>
+                    <li>Можно добавить летящие метеориты или кольца вокруг планет.</li>
+                    <li style="color: var(--accent-purple); font-weight: bold; margin-top: 15px;">✨ Магия: нажми на значок <b>α</b> на слое с котом и поставь цифру <b>1</b>, чтобы он снова появился в нашем космосе!</li>
+                </ul>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/step7_craters.png" class="zoomable" alt="Скриншот Шаг 7: Детали и Кот" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; image-rendering: pixelated;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-12">
+        <div class="badge red">Сохранение 1/2</div>
+        <h1 class="title-gradient" style="font-size: 3.5rem;">Сохраняем в браузере</h1>
+        <p class="theory-text">Сохраняем нашу работу с фоном внутри программы Piskel.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid #EF4444; background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ol class="custom-list" style="font-size: 1.2rem; line-height: 1.6; margin: 0;">
+                    <li>Нажми на иконку <b>Save</b> в меню справа.</li>
+                    <li>Проверь, чтобы в <b>Title</b> было имя проекта.</li>
+                    <li>Нажми <b style="color: #D97706; background: #FEF08A; padding: 2px 5px; border-radius: 4px;">желтую кнопку</b> <b>Save in browser</b>.</li>
+                </ol>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/save_browser.png" class="zoomable" alt="Скриншот Save in browser" style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-13">
+        <div class="badge red">Сохранение 2/2</div>
+        <h1 class="title-gradient" style="font-size: 3.5rem;">Сохраняем на компьютер</h1>
+        <p class="theory-text">Второй шаг — скачать обновленный файл-исходник к себе в папку.</p>
+        
+        <div class="info-card mt-10 w-100" style="display: flex; gap: 30px; align-items: center; padding: 20px; border-left: 8px solid #EF4444; background: #fff;">
+            <div style="flex: 1; text-align: left;">
+                <ol class="custom-list" style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 15px;">
+                    <li>Снова нажми на иконку <b>Save</b>.</li>
+                    <li>Спустись ниже и нажми кнопку <b>Save as .piskel</b>.</li>
+                </ol>
+                <div style="background: #FEF2F2; padding: 10px; border-radius: 8px; border: 1px solid #FCA5A5; text-align: center;">
+                    <p style="font-size: 1rem; margin: 0; color: #991B1B; font-weight: bold;">⚠️ Скачиваем именно .piskel, чтобы сохранить все слои!</p>
+                </div>
+            </div>
+            <div style="flex: 1.5; display: flex; justify-content: center;">
+                <img src="img/save_computer.png" class="zoomable" alt="Скриншот Save as .piskel" style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-14">
+        <div class="badge blue">Итоги</div>
+        <h1 class="title-gradient" style="font-size: 4rem;">Мы молодцы! 🎉</h1>
+        
+        <div class="info-card mt-20 w-100 text-left" style="padding: 30px 40px; border-left: 8px solid var(--accent-blue);">
+            <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Наши достижения сегодня:</h3>
+            <ul class="custom-list" style="font-size: 1.2rem; line-height: 1.8; margin: 0;">
+                <li>✅ Вспомнили пройденные инструменты.</li>
+                <li>✅ Научились загружать (Import) свои проекты обратно в Piskel.</li>
+                <li>✅ Увеличили холст, не растягивая рисунок.</li>
+                <li>✅ Поняли, зачем нужны Слои и научились их прятать.</li>
+                <li>✅ Создали крутой многослойный космос для будущей анимации!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="slide flex-center" id="slide-15">
+        <div class="badge pink">Опрос</div>
+        <h1 class="title-gradient" style="font-size: 4rem;">Как твои успехи?</h1>
+        <p class="theory-text mt-10" style="font-size: 1.5rem;">Как прошел сегодняшний урок? Выбери свое настроение!</p>
+        
+        <div class="grid-cards mt-20 w-100" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="info-card eq-card" style="border-top: 8px solid var(--accent-pink);">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🤩</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 5px;">1. Супер!</h3>
+                <p style="font-size: 1.1rem; margin:0;">Космос получился потрясным!</p>
+            </div>
+            <div class="info-card eq-card" style="border-top: 8px solid var(--accent-blue);">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🙂</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 5px;">2. Хорошо</h3>
+                <p style="font-size: 1.1rem; margin:0;">Слои — это интересно.</p>
+            </div>
+            <div class="info-card eq-card" style="border-top: 8px solid var(--accent-yellow);">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🤔</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 5px;">3. Сложно</h3>
+                <p style="font-size: 1.1rem; margin:0;">Пока путаюсь в настройках.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="nav-btn" id="btn-prev" onclick="prevSlide()" disabled>◀ Назад</button>
+        <span id="slide-counter">1 / 15</span>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()">Дальше ▶</button>
+    </div>
+
+    <div id="image-modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="zoomed-img" alt="Увеличенное изображение">
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
